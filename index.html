@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="投行工作台 - IPO、并购、再融资业务流程、尽职调查、估值方法、核查程序、法规速查">
+<title>投行工作台</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0a0e17;--bg-card:#111827;--bg-card2:#1a1f2e;--primary:#2563eb;--primary2:#1d4ed8;--accent:#f59e0b;--gold:#e8b84b;--text:#e2e8f0;--text2:#94a3b8;--text3:#64748b;--border:rgba(255,255,255,0.06);--radius:16px;--radius-sm:10px;--font:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei',sans-serif}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--text);line-height:1.7;overflow-x:hidden}
+.top-nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:10px 5%;display:flex;justify-content:space-between;align-items:center;background:rgba(10,14,23,0.82);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-logo{font-size:1.3rem;font-weight:700;color:var(--primary);text-decoration:none}
+.nav-logo span{color:var(--text)}
+.nav-links{display:flex;gap:8px;list-style:none;flex-wrap:wrap}
+.nav-links a{color:var(--text2);text-decoration:none;font-size:0.75rem;transition:all 0.3s;padding:4px 8px;border-radius:6px}
+.nav-links a:hover,.nav-links a.active{color:var(--primary);background:rgba(37,99,235,0.08)}
+.section{padding:50px 5%;max-width:1100px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:24px}
+.section-title h2{font-size:clamp(1.3rem,2.5vw,1.8rem);font-weight:700}
+.section-title h2 span{color:var(--primary)}
+.section-title p{color:var(--text2);font-size:0.85rem}
+.hero{text-align:center;padding:14vh 5% 6vh;background:radial-gradient(ellipse at 50% 40%,#0f172a 0%,#0a0e17 50%,#08060f 100%)}
+.hero h1{font-size:clamp(2rem,4vw,3rem);font-weight:800;margin-bottom:6px}
+.hero h1 span{color:var(--primary)}
+.hero p{color:var(--text2);max-width:550px;margin:0 auto 16px;font-size:0.88rem}
+.module-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;max-width:900px;margin:0 auto}
+.module-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px;text-align:center;cursor:pointer;transition:all 0.3s;text-decoration:none;color:var(--text)}
+.module-card:hover{transform:translateY(-3px);border-color:rgba(37,99,235,0.2)}
+.module-card .icon{font-size:1.8rem;margin-bottom:6px}
+.module-card h3{font-size:0.9rem;margin-bottom:3px}
+.module-card p{color:var(--text2);font-size:0.75rem;line-height:1.4}
+.subnav{display:flex;gap:6px;justify-content:center;margin-bottom:20px;flex-wrap:wrap}
+.subnav-item{padding:6px 14px;border-radius:6px;border:1px solid var(--border);background:transparent;color:var(--text2);cursor:pointer;font-size:0.78rem;transition:all 0.3s}
+.subnav-item.active,.subnav-item:hover{border-color:var(--primary);color:var(--primary);background:rgba(37,99,235,0.08)}
+.content-area{max-width:900px;margin:0 auto}
+.content-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;margin-bottom:12px;transition:all 0.3s}
+.content-card:hover{border-color:rgba(37,99,235,0.12)}
+.content-card h3{font-size:0.9rem;color:var(--primary);margin-bottom:6px;display:flex;align-items:center;gap:6px}
+.content-card .meta{font-size:0.72rem;color:var(--text3);margin-bottom:6px}
+.content-card p,.content-card li{color:var(--text2);font-size:0.83rem;line-height:1.6}
+.content-card ul{list-style:none;padding:0}
+.content-card ul li{padding:3px 0;padding-left:14px;position:relative}
+.content-card ul li::before{content:'▸';position:absolute;left:0;color:var(--primary)}
+.step-flow{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;padding:16px 0}
+.step-item{background:var(--bg-card2);border:1px solid var(--border);border-radius:8px;padding:12px 16px;text-align:center;min-width:120px;flex:1}
+.step-item .num{font-size:1.2rem;font-weight:700;color:var(--primary)}
+.step-item .label{font-size:0.78rem;color:var(--text2);margin-top:2px}
+.calc-group{background:var(--bg-card);border-radius:var(--radius-sm);padding:18px;margin-bottom:12px}
+.calc-group h3{color:var(--primary);font-size:0.9rem;margin-bottom:10px}
+.calc-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:0.82rem}
+.calc-row label{color:var(--text2)}
+.calc-row input{width:110px;padding:5px 8px;border-radius:5px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:0.8rem;outline:none;text-align:right}
+.calc-row input:focus{border-color:var(--primary)}
+.calc-row select{padding:5px 8px;border-radius:5px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:0.8rem;outline:none}
+.calc-result{padding:12px 16px;background:var(--bg-card2);border-radius:8px;margin-top:10px;text-align:center}
+.calc-result .val{font-size:1.3rem;font-weight:700;color:var(--primary)}
+.calc-result .desc{font-size:0.78rem;color:var(--text3)}
+.checklist-progress{height:6px;background:var(--bg-card2);border-radius:3px;overflow:hidden;margin-bottom:12px}
+.checklist-progress .fill{height:100%;background:linear-gradient(90deg,var(--primary),var(--accent));border-radius:3px;transition:width 0.5s;width:0%}
+.checklist-item{display:flex;align-items:flex-start;gap:8px;padding:8px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:6px;margin-bottom:4px;cursor:pointer}
+.checklist-item:hover{background:rgba(37,99,235,0.03)}
+.checklist-item input[type=checkbox]{margin-top:4px;width:14px;height:14px;accent-color:var(--primary);cursor:pointer;flex-shrink:0}
+.checklist-item .label{font-size:0.82rem;color:var(--text);flex:1}
+.checklist-item.done .label{color:var(--text3);text-decoration:line-through}
+.tag{display:inline-block;padding:1px 8px;border-radius:3px;font-size:0.68rem;font-weight:600;margin-right:4px}
+.tag-blue{background:rgba(37,99,235,0.15);color:var(--primary)}
+.tag-green{background:rgba(34,197,94,0.15);color:#22c55e}
+.tag-gold{background:rgba(232,184,75,0.15);color:var(--gold)}
+.tag-red{background:rgba(239,68,68,0.15);color:#ef4444}
+.tag-purple{background:rgba(168,85,247,0.15);color:#a855f7}
+.footer{text-align:center;padding:24px 5%;border-top:1px solid var(--border);color:var(--text3);font-size:0.78rem}
+.hamburger{display:none;flex-direction:column;gap:4px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:20px;height:2px;background:var(--text);border-radius:2px}
+@media(max-width:860px){
+  .hamburger{display:flex}
+  .nav-links{display:none}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:rgba(10,14,23,0.95);padding:16px;border-bottom:1px solid var(--border)}
+  .step-flow{flex-direction:column}
+  .step-item{min-width:auto}
+}
+</style>
+</head>
+<body>
+<nav class="top-nav">
+  <a href="#" class="nav-logo">投行<span>工作台</span></a>
+  <button class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')"><span></span><span></span><span></span></button>
+  <ul class="nav-links">
+    <li><a href="#" class="active" onclick="scrollToTop()">首页</a></li>
+    <li><a href="#" onclick="scrollToSection('process')">业务流程</a></li>
+    <li><a href="#" onclick="scrollToSection('dd')">尽职调查</a></li>
+    <li><a href="#" onclick="scrollToSection('valuation')">估值方法</a></li>
+    <li><a href="#" onclick="scrollToSection('check')">核查程序</a></li>
+    <li><a href="#" onclick="scrollToSection('law')">法规速查</a></li>
+    <li><a href="#" onclick="scrollToSection('wp')">底稿目录</a></li>
+    <li><a href="#" onclick="scrollToSection('finance')">财务分析</a></li>
+    <li><a href="#" onclick="scrollToSection('glossary')">术语</a></li>
+    <li><a href="#" onclick="scrollToSection('checklist')">Checklist</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <h1>投行<span>工作台</span></h1>
+  <p>IPO流程 · 尽职调查 · 估值方法 · 核查程序 · 法规速查 · 底稿目录 · 财务分析</p>
+  <div class="module-grid">
+    <div class="module-card" onclick="scrollToSection('process')"><div class="icon">📋</div><h3>业务流程</h3><p>IPO/再融资/并购流程</p></div>
+    <div class="module-card" onclick="scrollToSection('dd')"><div class="icon">🔍</div><h3>尽职调查</h3><p>五大维度尽调要点</p></div>
+    <div class="module-card" onclick="scrollToSection('valuation')"><div class="icon">💰</div><h3>估值方法</h3><p>DCF/可比/LBO/NAV</p></div>
+    <div class="module-card" onclick="scrollToSection('check')"><div class="icon">✅</div><h3>核查程序</h3><p>各领域核查要点</p></div>
+    <div class="module-card" onclick="scrollToSection('law')"><div class="icon">📜</div><h3>法规速查</h3><p>核心法规要点</p></div>
+    <div class="module-card" onclick="scrollToSection('wp')"><div class="icon">📁</div><h3>底稿目录</h3><p>底稿索引参考</p></div>
+    <div class="module-card" onclick="scrollToSection('finance')"><div class="icon">📊</div><h3>财务分析</h3><p>尽调财务分析方法</p></div>
+    <div class="module-card" onclick="scrollToSection('glossary')"><div class="icon">📖</div><h3>术语</h3><p>投行术语中英对照</p></div>
+    <div class="module-card" onclick="scrollToSection('checklist')"><div class="icon">✅</div><h3>Checklist</h3><p>IPO项目进度追踪</p></div>
+  </div>
+</section>
+
+<section class="section" id="process">
+  <div class="section-title"><h2>业务<span>流程</span></h2><p>投行核心业务全流程梳理</p></div>
+  <div style="max-width:900px;margin:0 auto" id="processContent"></div>
+</section>
+
+<section class="section" id="dd">
+  <div class="section-title"><h2>尽职<span>调查</span></h2><p>IPO/并购尽职调查核心维度与要点</p></div>
+  <div id="ddContent" class="content-area"></div>
+</section>
+
+<section class="section" id="valuation">
+  <div class="section-title"><h2>估值<span>方法</span></h2><p>企业估值核心模型与方法</p></div>
+  <div style="max-width:600px;margin:0 auto" id="valuationContent"></div>
+</section>
+
+<section class="section" id="check">
+  <div class="section-title"><h2>核查<span>程序</span></h2><p>IPO各重点领域核查要点</p></div>
+  <div class="subnav" id="checkNav"></div>
+  <div class="content-area" id="checkContent"></div>
+</section>
+
+<section class="section" id="law">
+  <div class="section-title"><h2>法规<span>速查</span></h2><p>投行业务核心法规要点</p></div>
+  <div class="content-area" id="lawContent"></div>
+</section>
+
+<section class="section" id="wp">
+  <div class="section-title"><h2>底稿<span>目录</span></h2><p>IPO项目底稿索引体系参考</p></div>
+  <div id="wpContent" class="content-area"></div>
+</section>
+
+<section class="section" id="finance">
+  <div class="section-title"><h2>财务<span>分析</span></h2><p>尽职调查中核心财务分析方法与关注要点</p></div>
+  <div id="financeContent" class="content-area"></div>
+</section>
+
+<section class="section" id="glossary">
+  <div class="section-title"><h2>投行术语<span>中英对照</span></h2><p>搜索快速定位</p></div>
+  <input class="subnav-item" style="width:100%;max-width:400px;margin:0 auto 16px;display:block;padding:8px 14px" id="glossarySearch" placeholder="搜索术语..." oninput="renderGlossary()">
+  <div class="content-area" id="glossaryContent"></div>
+</section>
+
+<section class="section" id="checklist">
+  <div class="section-title"><h2>IPO项目<span>Checklist</span></h2><p>跟着清单推进项目进度，自动保存</p></div>
+  <div class="checklist-progress" id="clProgress"><div class="fill" id="clFill"></div></div>
+  <div style="max-width:600px;margin:0 auto" id="checklistContent"></div>
+</section>
+
+<footer class="footer"><p>投行工作台 — 投资银行业务学习与参考工具</p></footer>
+
+<script>
+const processData = [
+  { name: '📈 IPO（首次公开发行）', steps: [
+    { phase: '改制辅导', detail: '选聘中介机构（保荐+会所+律所）→ 尽职调查 → 确定改制方案 → 召开创立大会 → 股份公司设立登记 → 进入辅导备案 → 辅导验收' },
+    { phase: '申报审核', detail: '编制招股说明书等申报文件 → 提交IPO申请 → 受理 → 问询回复（多轮） → 上市委审议会议 → 提交注册' },
+    { phase: '发行上市', detail: '取得注册批文 → 路演推介 → 询价定价 → 网下/网上申购 → 配售 → 资金到账 → 上市交易' }
+  ]},
+  { name: '💰 再融资', steps: [
+    { phase: '方案设计', detail: '确定融资方式（增发/配股/可转债）→ 募投项目可行性研究 → 确定发行规模 → 制定发行方案' },
+    { phase: '审核注册', detail: '董事会决议 → 股东大会决议 → 提交申请 → 受理 → 问询回复 → 审核通过 → 注册生效' },
+    { phase: '发行实施', detail: '启动发行 → 路演推介 → 定价 → 认购缴款 → 验资 → 股份登记 → 上市公告' }
+  ]},
+  { name: '🤝 并购重组', steps: [
+    { phase: '前期准备', detail: '明确并购战略 → 筛选标的 → 签订保密协议 → 初步尽职调查 → 确定交易架构' },
+    { phase: '交易执行', detail: '全面尽职调查 → 标的估值 → 交易谈判 → 签署交易协议 → 董事会/股东大会审议' },
+    { phase: '审批整合', detail: '监管审批（反垄断/行业准入）→ 资产交割 → 整合实施 → 持续督导' }
+  ]}
+];
+
+function renderProcess() {
+  document.getElementById('processContent').innerHTML = processData.map(b => `
+    <div class="content-card">
+      <h3>${b.name}</h3>
+      ${b.steps.map(s => `
+        <div style="background:var(--bg-card2);border-radius:8px;padding:10px 14px;margin:4px 0">
+          <span style="color:var(--gold);font-weight:600;font-size:0.82rem">${s.phase}</span>
+          <p style="margin-top:2px;font-size:0.8rem">${s.detail}</p>
+        </div>
+      `).join('')}
+    </div>`).join('');
+}
+
+const ddData = [
+  { name: '📊 财务尽调', items: [
+    '收入真实性——穿行测试、客户走访、函证、纳税申报表核对',
+    '成本费用完整性——供应商走访、截止性测试、毛利率分析',
+    '资产质量——应收账款账龄、存货库龄、固定资产成新率、商誉减值测试',
+    '负债完整性——未入账负债搜索、诉讼/担保核查',
+    '现金流——经营活动现金流与净利润的匹配性分析',
+    '关联交易——关联方认定完整性、交易必要性及定价公允性',
+    '税务合规——各税种申报缴纳情况、税收优惠依据、税务风险'
+  ]},
+  { name: '⚖️ 法律尽调', items: [
+    '主体资格——设立、历次股权变更、出资是否到位、是否存在出资瑕疵',
+    '历史沿革——股权代持、国有资产/集体资产背景、红筹架构',
+    '业务资质——经营所需的全部许可、资质、认证是否齐备',
+    '重大合同——重要采购/销售合同、借款合同、担保合同',
+    '诉讼仲裁——未决诉讼、仲裁、行政处罚、潜在纠纷',
+    '知识产权——专利、商标、著作权的权属、有效期、侵权风险',
+    '劳动用工——社保公积金缴纳、劳务派遣比例、核心人员竞业限制'
+  ]},
+  { name: '🏭 业务尽调', items: [
+    '行业分析——市场规模、增长率、竞争格局、进入壁垒、政策环境',
+    '商业模式——收入构成、盈利模式、核心竞争力、护城河',
+    '上下游——供应商集中度、客户集中度、定价机制、账期政策',
+    '研发能力——研发投入、研发人员、技术储备、专利数量',
+    '成长性——历史增长驱动因素、未来增长空间、市占率变化趋势'
+  ]},
+  { name: '👥 公司治理尽调', items: [
+    '三会运作——股东大会/董事会/监事会是否规范运行',
+    '内控制度——财务管理、采购、销售、人事等内控制度是否健全',
+    '独立董事——独董任职资格、履职情况、独立性',
+    '董监高——任职资格、背景调查、兼职情况、薪酬合理性',
+    '关联交易决策——关联交易审批程序是否合规',
+    '资金占用——是否存在大股东/关联方资金占用'
+  ]},
+  { name: '🌐 行业研究', items: [
+    '宏观经济——GDP增速、利率、汇率、CPI/PPI等宏观指标对行业的影响',
+    '政策监管——行业监管政策趋势、环保要求、进出口政策',
+    '竞争格局——市场份额、集中度（CR5/CR10）、主要竞争对手分析',
+    '技术趋势——技术迭代方向、研发投入强度、技术壁垒',
+    '估值对标——可比上市公司估值水平、行业PE/PB中枢'
+  ]}
+];
+
+function renderDD() {
+  document.getElementById('ddContent').innerHTML = ddData.map(d => `
+    <div class="content-card">
+      <h3>${d.name}</h3>
+      <ul>${d.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+function renderValuation() {
+  document.getElementById('valuationContent').innerHTML = `
+    <div class="calc-group">
+      <h3>💵 DCF估值（现金流折现法）</h3>
+      <div style="font-size:0.82rem;color:var(--text2);margin-bottom:10px;line-height:1.6">
+        <p><strong style="color:var(--text)">原理：</strong>企业价值 = 预测期FCF折现 + 终值折现</p>
+        <p><strong style="color:var(--text)">适用：</strong>现金流稳定、可预测性强的成熟企业</p>
+        <p><strong style="color:var(--text)">关键假设：</strong>收入增长率、利润率、资本支出、营运资本、WACC、永续增长率</p>
+        <p><strong style="color:var(--text)">WACC公式：</strong>WACC = E/(E+D)×Ke + D/(E+D)×Kd×(1-T)</p>
+      </div>
+    </div>
+    <div class="calc-group">
+      <h3>📊 可比公司分析（Trading Comps）</h3>
+      <div style="font-size:0.82rem;color:var(--text2);margin-bottom:10px;line-height:1.6">
+        <p><strong style="color:var(--text)">原理：</strong>选取可比上市公司，以其交易倍数进行估值</p>
+        <p><strong style="color:var(--text)">核心倍数：</strong>PE、P/B、EV/EBITDA、EV/Sales、PEG</p>
+        <p><strong style="color:var(--text)">步骤：</strong>选可比公司 → 计算交易倍数 → 确定估值区间 → 敏感性分析</p>
+        <p><strong style="color:var(--text)">适用：</strong>有充足可比公司的行业（消费、制造等）</p>
+      </div>
+    </div>
+    <div class="calc-group">
+      <h3>🔄 可比交易分析（Precedent Transactions）</h3>
+      <div style="font-size:0.82rem;color:var(--text2);margin-bottom:10px;line-height:1.6">
+        <p><strong style="color:var(--text)">原理：</strong>参考同行业并购交易的估值倍数</p>
+        <p><strong style="color:var(--text)">核心倍数：</strong>EV/EBITDA、EV/Sales、P/E（收购价格倍数）</p>
+        <p><strong style="color:var(--text)">特点：</strong>通常包含控制权溢价，高于二级市场估值</p>
+        <p><strong style="color:var(--text)">步骤：</strong>筛选可比交易 → 收集交易细节 → 计算支付倍数 → 调整差异</p>
+      </div>
+    </div>
+    <div class="calc-group">
+      <h3>🏗️ LBO（杠杆收购分析）</h3>
+      <div style="font-size:0.82rem;color:var(--text2);margin-bottom:10px;line-height:1.6">
+        <p><strong style="color:var(--text)">原理：</strong>以目标公司资产为抵押借款收购，以未来现金流偿还债务</p>
+        <p><strong style="color:var(--text)">关键指标：</strong>IRR（通常要求>20%）、MOIC（投资回报倍数）、偿债能力</p>
+        <p><strong style="color:var(--text)">适用：</strong>现金流稳定、负债率低、有资产可抵押的成熟企业</p>
+        <p><strong style="color:var(--text)">退出方式：</strong>IPO退出、出售给战略买家、二次收购</p>
+      </div>
+    </div>
+    <div class="calc-group">
+      <h3>🏢 NAV（净资产价值法）</h3>
+      <div style="font-size:0.82rem;color:var(--text2);margin-bottom:10px;line-height:1.6">
+        <p><strong style="color:var(--text)">原理：</strong>对各资产和负债分别估值，求和得出净资产价值</p>
+        <p><strong style="color:var(--text)">适用：</strong>房地产、资源类、投资控股型企业</p>
+        <p><strong style="color:var(--text)">方法：</strong>逐项评估资产公允价值 → 减去负债 → 得出NAV</p>
+        <p><strong style="color:var(--text)">折价/溢价：</strong>上市NAV通常折价交易，反映流动性折扣和代理成本</p>
+      </div>
+    </div>
+    <div class="calc-group">
+      <h3>⚡ 实用工具：DCF简易计算器</h3>
+      <div class="calc-row"><label>首年自由现金流（万元）</label><input id="fcfInput" type="number" value="10000" oninput="calcDCF()"></div>
+      <div class="calc-row"><label>增长率（%）</label><input id="growthInput" type="number" value="10" oninput="calcDCF()"></div>
+      <div class="calc-row"><label>WACC（%）</label><input id="waccInput" type="number" value="10" oninput="calcDCF()"></div>
+      <div class="calc-row"><label>永续增长率（%）</label><input id="tgInput" type="number" value="3" oninput="calcDCF()"></div>
+      <div class="calc-row"><label>预测期（年）</label><input id="yearsInput" type="number" value="5" oninput="calcDCF()"></div>
+      <div class="calc-result">
+        <div class="desc">预测期FCF现值合计</div>
+        <div class="val" id="fcfPvVal">—</div>
+        <div style="margin-top:6px;font-size:0.8rem;color:var(--text2)">终值现值：<strong style="color:var(--gold)" id="tvPvVal">—</strong></div>
+        <div style="font-size:0.8rem;color:var(--text2)">企业价值（EV）：<strong style="color:var(--gold)" id="evVal">—</strong></div>
+      </div>
+    </div>
+  `;
+  calcDCF();
+}
+
+function calcDCF() {
+  const fcf = parseFloat(document.getElementById('fcfInput').value) || 0;
+  const g = (parseFloat(document.getElementById('growthInput').value) || 0) / 100;
+  const wacc = (parseFloat(document.getElementById('waccInput').value) || 0) / 100;
+  const tg = (parseFloat(document.getElementById('tgInput').value) || 0) / 100;
+  const n = parseInt(document.getElementById('yearsInput').value) || 5;
+  let sumPv = 0;
+  for(let y = 1; y <= n; y++) {
+    const cf = fcf * Math.pow(1 + g, y);
+    sumPv += cf / Math.pow(1 + wacc, y);
+  }
+  const terminalFcf = fcf * Math.pow(1 + g, n) * (1 + tg);
+  const terminalVal = terminalFcf / (wacc - tg);
+  const tvPV = terminalVal / Math.pow(1 + wacc, n);
+  const ev = sumPv + tvPV;
+  document.getElementById('fcfPvVal').textContent = Math.round(sumPv).toLocaleString();
+  document.getElementById('tvPvVal').textContent = Math.round(tvPV).toLocaleString();
+  document.getElementById('evVal').textContent = Math.round(ev).toLocaleString();
+}
+
+const checkData = [
+  { id: 'revenue', name: '收入核查', items: [
+    '获取销售明细表，按产品/地区/月度分析收入波动原因',
+    '执行收入穿行测试，从合同签订到收款全程追踪',
+    '抽查大额销售合同，检查收入确认政策是否符合会计准则',
+    '对主要客户进行走访和访谈（覆盖>70%的收入）',
+    '对主要客户进行函证（销售额+应收账款余额）',
+    '检查销售回款的银行流水，核实付款方与客户一致',
+    '分析毛利率变动趋势，与同行业上市公司比较',
+    '检查是否存在期后退货、销售折让等异常情况',
+    '检查关联方销售定价是否公允'
+  ]},
+  { id: 'procure', name: '采购与成本核查', items: [
+    '获取采购明细表，分析原材料采购价格波动合理性',
+    '抽查大额采购合同，检查采购定价公允性',
+    '对主要供应商进行走访和访谈',
+    '对主要供应商进行函证（采购额+应付款余额）',
+    '执行成本穿行测试，从采购到付款全程追踪',
+    '检查成本核算方法（料工费归集和分配）的合理性',
+    '分析主要原材料价格与市场价格的匹配性',
+    '检查是否存在供应商与公司存在关联关系'
+  ]},
+  { id: 'cash', name: '资金核查', items: [
+    '获取银行账户清单（含销户账户），检查完整性',
+    '对所有银行账户进行函证（含零余额账户）',
+    '拉取银行流水，执行大额资金流水双向核对',
+    '检查是否存在体外资金循环迹象',
+    '检查资金占用情况（大股东、关联方）',
+    '核查现金交易比例的合理性',
+    '检查受限资金（保证金、质押等）',
+    '核查是否存在无商业实质的资金往来'
+  ]},
+  { id: 'asset', name: '资产核查', items: [
+    '获取应收款项明细和账龄分析表，执行函证和替代程序',
+    '实施存货监盘，关注库龄、呆滞品、跌价测试',
+    '获取固定资产清单，实施抽盘，关注闲置/报废资产',
+    '检查在建工程转固时点的准确性',
+    '检查商誉的形成和减值测试过程',
+    '检查无形资产的权属和摊销政策',
+    '检查长期股权投资的核算方法（成本法/权益法）'
+  ]},
+  { id: 'liability', name: '负债核查', items: [
+    '获取应付款项明细，执行函证和截止性测试',
+    '搜索未入账负债（期后付款检查、账户比对）',
+    '检查借款合同、担保合同、抵押质押情况',
+    '检查应付职工薪酬的计提和支付情况',
+    '检查应交税费的计算和缴纳情况',
+    '检查预计负债的确认是否充分（诉讼、环保等）',
+    '检查表外负债（对外担保、未决诉讼等）'
+  ]},
+  { id: 'tax', name: '税务核查', items: [
+    '获取纳税申报表，核对账面数据与申报数据的一致性',
+    '检查企业所得税的计算、计提、缴纳情况',
+    '检查增值税税率适用、进项抵扣、出口退税等',
+    '检查享受的税收优惠是否合法合规（高新、西部大开发等）',
+    '检查递延所得税资产/负债的确认是否合理',
+    '检查是否存在重大税务风险（转让定价、跨境交易等）',
+    '获取税务合规证明或无违规证明'
+  ]},
+  { id: 'related', name: '关联交易核查', items: [
+    '获取关联方完整名单（股权结构穿透、董监高关联方）',
+    '检查关联交易的类型、金额、定价依据',
+    '分析关联交易的合理性、必要性、公允性',
+    '检查关联交易的审批程序是否合规',
+    '检查关联交易是否影响独立性',
+    '检查是否存在关联方资金占用或代垫费用',
+    '检查关联方往来款项的余额和账龄'
+  ]}
+];
+
+let currentCheck = 'revenue';
+
+function renderCheckNav() {
+  document.getElementById('checkNav').innerHTML = checkData.map(c =>
+    `<span class="subnav-item ${c.id === currentCheck ? 'active' : ''}" onclick="switchCheck('${c.id}')">${c.name}</span>`
+  ).join('');
+}
+
+function switchCheck(id) {
+  currentCheck = id;
+  renderCheckNav();
+  renderCheck();
+}
+
+function renderCheck() {
+  const c = checkData.find(x => x.id === currentCheck);
+  if(!c) return;
+  document.getElementById('checkContent').innerHTML = `
+    <div style="background:var(--bg-card2);border-radius:8px;padding:12px 16px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center">
+      <span style="font-size:0.85rem;color:var(--primary);font-weight:600">${c.name} — 核查要点</span>
+      <span style="font-size:0.7rem;color:var(--text3)">共 ${c.items.length} 项</span>
+    </div>
+    ${c.items.map((s, i) => `<div class="content-card"><h3>${i+1}</h3><p>${s}</p></div>`).join('')}
+  `;
+}
+
+const lawData = [
+  { name: '📜 证券法（核心条款）', items: [
+    '公开发行——需符合法定条件并报证监会注册（注册制）',
+    '信息披露——发行人应真实/准确/完整披露信息，不得虚假记载/误导性陈述/重大遗漏',
+    '内幕交易——禁止内幕信息知情人买卖证券、泄露信息或建议他人买卖',
+    '操纵市场——禁止连续买卖、约定交易、蛊惑交易等操纵行为',
+    '投资者保护——建立投资者适当性制度、证券民事诉讼代表人和集体诉讼',
+    '法律责任——欺诈发行处罚大幅提高，信息披露违法承担民事赔偿责任'
+  ]},
+  { name: '📋 首次公开发行股票注册管理办法', items: [
+    '主体资格——持续经营3年以上、股份公司、注册资本足额缴纳',
+    '财务要求——最近3年盈利/市值+收入标准（各板块不同）',
+    '独立性——资产完整、业务独立、人员独立、财务独立、机构独立',
+    '规范运行——内控健全有效、无重大违法违规、董监高任职资格',
+    '募集资金——募集资金投向明确、与主营业务相关',
+    '信息披露——招股说明书内容真实准确完整、充分揭示风险'
+  ]},
+  { name: '🔬 科创板发行注册管理办法', items: [
+    '定位——面向世界科技前沿、经济主战场、国家重大需求',
+    '行业——新一代信息技术/高端装备/新材料/新能源/生物医药/节能环保',
+    '五套市值标准——预计市值≥10亿（盈利）/≥15亿（收入≥2亿）/≥20亿（收入≥3亿+研发投入）/≥30亿（收入≥3亿+现金流≥1亿）/≥40亿（市场空间大）',
+    '研发投入——最近3年累计研发投入占收入≥5%或金额≥6000万',
+    '红筹企业——允许符合标准的红筹企业在科创板上市',
+    '差异化表决——允许特别表决权股份（每份表决权>普通股10倍）'
+  ]},
+  { name: '📈 创业板发行注册管理办法', items: [
+    '定位——服务于成长型创新创业企业（三创四新）',
+    '行业负面清单——农林牧渔/采矿/食品/纺织/电力/建筑/房地产/金融等原则上不支持',
+    '财务标准——最近2年盈利累计净利润≥5000万，或最近1年盈利且收入≥1亿+市值≥10亿',
+    '发行条件——股权清晰、内控健全、合规经营、关联交易公允',
+    '审核注册——深交所审核+证监会注册，审核周期通常3-6个月'
+  ]},
+  { name: '🏛️ 北交所发行注册办法', items: [
+    '定位——服务创新型中小企业（专精特新）',
+    '来源——新三板创新层挂牌满12个月的公司',
+    '财务标准——市值+净利润/收入/研发/现金流四选一',
+    '发行方式——询价发行/竞价发行/直接定价',
+    '限售——控股股东/实控人限售12个月',
+    '转板——符合条件可转科创板或创业板'
+  ]},
+  { name: '🤝 上市公司重大资产重组管理办法', items: [
+    '重大资产重组标准——资产总额/营业收入/净资产任一指标≥50%',
+    '借壳上市——控制权变更+向收购人购买资产总额≥100%',
+    '发行股份购买资产——发行价格≥市场参考价80%',
+    '重组审核——涉及发行股份的重组需交易所审核',
+    '业绩承诺——采用收益法评估的需做业绩承诺和补偿安排',
+    '内幕信息管理——重组停牌前需提交内幕信息知情人名单'
+  ]}
+];
+
+function renderLaw() {
+  document.getElementById('lawContent').innerHTML = lawData.map(l => `
+    <div class="content-card">
+      <h3>${l.name}</h3>
+      <ul>${l.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+const wpData = [
+  { idx: '1', name: '发行人基本情况', items: ['1-1 工商注册资料（营业执照、章程）', '1-2 历史沿革资料（历次变更）', '1-3 股权结构及股东资料', '1-4 子公司及参股公司资料', '1-5 实际控制人及董监高资料'] },
+  { idx: '2', name: '业务与技术', items: ['2-1 行业研究报告', '2-2 主要产品/服务资料', '2-3 核心技术及知识产权', '2-4 竞争对手分析', '2-5 主要客户和供应商资料', '2-6 业务合同（大额/框架）'] },
+  { idx: '3', name: '财务与会计', items: ['3-1 审计报告（三年一期）', '3-2 财务尽职调查报告', '3-3 收入核查底稿', '3-4 成本核查底稿', '3-5 资产核查底稿', '3-6 税务核查底稿'] },
+  { idx: '4', name: '合法合规', items: ['4-1 各项业务资质许可', '4-2 重大诉讼仲裁资料', '4-3 行政处罚及合规证明', '4-4 房产/土地权属证明', '4-5 环保核查资料'] },
+  { idx: '5', name: '募集资金运用', items: ['5-1 募投项目可行性研究报告', '5-2 募投项目备案/核准文件', '5-3 环评批复', '5-4 土地落实证明'] },
+  { idx: '6', name: '发行申报文件', items: ['6-1 招股说明书', '6-2 发行保荐书', '6-3 上市保荐书', '6-4 法律意见书', '6-5 审计报告及内控鉴证报告', '6-6 其他申报文件'] }
+];
+
+function renderWP() {
+  document.getElementById('wpContent').innerHTML = wpData.map(g => `
+    <div class="content-card">
+      <h3><span class="tag tag-purple">${g.idx}</span> ${g.name}</h3>
+      <ul>${g.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+const financeData = [
+  { name: '📈 盈利能力分析', items: [
+    '收入分析——收入增长率、收入结构变化、量价驱动因素拆解',
+    '毛利率——历史趋势（3-5年）、与同行业对比、影响因素分析',
+    '期间费用——销售/管理/研发/财务费用率趋势及合理性',
+    '净利润——净利率趋势、非经常性损益占比、扣非后净利润',
+    'ROE分析——杜邦分解（净利率×资产周转率×权益乘数）',
+    '盈利质量——经营活动现金流与净利润的匹配度、现金转化率'
+  ]},
+  { name: '💧 偿债能力分析', items: [
+    '流动比率/速动比率——短期偿债能力，结合营运资金需求分析',
+    '资产负债率——资本结构分析、与行业均值比较',
+    '利息保障倍数——EBITDA/利息支出，覆盖倍数是否充足',
+    '有息负债/EBITDA——杠杆水平评价',
+    '现金流偿债——经营活动现金流净额对债务的覆盖能力',
+    '银行授信——未使用授信额度、融资渠道通畅性'
+  ]},
+  { name: '🔄 营运能力分析', items: [
+    '应收账款周转率/天数——回款速度、账龄结构、坏账风险',
+    '存货周转率/天数——存货管理效率、库龄结构、跌价风险',
+    '应付账款周转率/天数——付款周期、供应商关系分析',
+    '现金转换周期 = DSO + DIO - DPO——资金效率核心指标',
+    '总资产周转率——资产使用效率、与同行业对比',
+    '营运资金需求分析——最低现金保有量、营运资金缺口'
+  ]},
+  { name: '💵 现金流分析', items: [
+    '经营活动现金流——质量分析（是否持续为正、与净利润的差异原因）',
+    '投资活动现金流——资本支出规模、投资并购活动分析',
+    '筹资活动现金流——融资渠道、分红政策、股权/债权融资变化',
+    '自由现金流 = 经营现金流 - 资本支出——企业真实可分配现金',
+    '现金流趋势——3-5年现金流结构变化分析',
+    '募投项目现金流预测——项目IRR、投资回收期、盈亏平衡分析'
+  ]},
+  { name: '📊 经营指标分析', items: [
+    '客户集中度——前5大客户占比、客户流失率、新客户获取',
+    '供应商集中度——前5大供应商占比、供应链稳定性',
+    '人均产出——人均收入、人均利润、与同业对标',
+    '单位经济模型——单用户/单产品/单店收入与成本分析',
+    '研发投入强度——研发费用/收入比、资本化研发支出占比',
+    '非经常性损益——政府补贴、资产处置收益等占比及可持续性'
+  ]}
+];
+
+function renderFinance() {
+  document.getElementById('financeContent').innerHTML = financeData.map(f => `
+    <div class="content-card">
+      <h3>${f.name}</h3>
+      <ul>${f.items.map(i => `<li>${i}</li>`).join('')}</ul>
+    </div>`).join('');
+}
+
+const glossaryData = [
+  { en: 'IPO', cn: '首次公开发行', def: '公司首次向公众投资者发行股票并在证券交易所上市交易的过程。' },
+  { en: 'Underwriting', cn: '承销', def: '投资银行作为承销商，协助发行人向投资者销售证券的过程，包括包销和代销两种方式。' },
+  { en: 'Due Diligence', cn: '尽职调查', def: '保荐机构对发行人进行全面调查，核实其财务、法律、业务等方面的真实性和合规性。' },
+  { en: 'Prospectus', cn: '招股说明书', def: '发行人向投资者公开发售股票时编制的信息披露文件，包含公司基本情况、财务数据、风险因素等。' },
+  { en: 'Roadshow', cn: '路演', def: '发行人和承销商向潜在投资者展示公司价值、推介股票的系列推介活动。' },
+  { en: 'Bookbuilding', cn: '簿记建档', def: '承销商收集投资者认购意向和报价，根据需求确定发行价格和分配的定价机制。' },
+  { en: 'Green Shoe', cn: '超额配售选择权', def: '承销商有权在上市后一段时间内按发行价额外增发一定比例（通常15%）的股份。' },
+  { en: 'Lock-up Period', cn: '锁定期/限售期', def: 'IPO后控股股东/实际控制人/董监高在一定期限内不得转让股份的约束安排。' },
+  { en: 'M&A', cn: '并购重组', def: '收购与兼并（Merger & Acquisition），包括股权收购、资产收购、合并等交易形式。' },
+  { en: 'LBO', cn: '杠杆收购', def: '以目标公司资产为抵押借款收购，以目标公司未来现金流偿还债务的收购方式。' },
+  { en: 'DCF', cn: '现金流折现法', def: '预测企业未来自由现金流并以加权平均资本成本折现，得出企业价值的估值方法。' },
+  { en: 'WACC', cn: '加权平均资本成本', def: '企业全部资本（股权+债权）的加权平均成本，用作DCF模型中的折现率。' },
+  { en: 'EBITDA', cn: '息税折旧摊销前利润', def: 'Earnings Before Interest, Taxes, Depreciation & Amortization，衡量核心盈利能力的指标。' },
+  { en: 'EV', cn: '企业价值', def: 'Enterprise Value = 市值 + 净负债 + 少数股东权益，反映企业的整体价值。' },
+  { en: 'P/E Ratio', cn: '市盈率', def: '股价/每股收益，衡量公司估值水平的核心指标，分为静态PE和动态PE。' },
+  { en: 'P/B Ratio', cn: '市净率', def: '股价/每股净资产，适用于银行业、保险业等重资产行业的估值指标。' },
+  { en: 'Sponsor', cn: '保荐人', def: '为发行人IPO提供保荐服务的证券公司，负责辅导、推荐、持续督导等职责。' },
+  { en: 'Materiality', cn: '重要性', def: '在尽调和信息披露中，对投资者决策有重大影响的事项，需重点核查和披露。' },
+  { en: 'Sponsorship Period', cn: '持续督导期', def: 'IPO后保荐机构对发行人的持续督导期间（通常为上市当年及后续2-3年）。' },
+  { en: 'Information Memorandum', cn: '信息备忘录', def: '在私募融资或并购中使用的信息披露文件，类似于公开市场的招股说明书。' },
+  { en: 'Term Sheet', cn: '投资条款清单', def: '交易双方在正式协议签署前达成的关键条款的意向性文件，通常不具法律约束力。' },
+  { en: 'Due Diligence Defense', cn: '尽调抗辩', def: '保荐机构如已勤勉尽责履行核查义务，可在出现信息披露问题时依法免责。' },
+  { en: 'Quiet Period', cn: '静默期', def: 'IPO申报后至上市前，发行人不得进行公开宣传或发布与上市相关信息的期间。' },
+  { en: 'Comfort Letter', cn: '安慰函', def: '审计师向承销商出具的关于招股说明书中财务数据的审阅意见函。' },
+  { en: 'Blue Sky', cn: '蓝天法合规', def: '在美国各州证券监管机构登记证券发行的合规程序（中国实践中不适用）。' },
+  { en: 'Break-up Fee', cn: '分手费', def: '在并购交易中，当一方违约退出时需向另一方支付的补偿金，通常为交易金额的1-3%。' }
+];
+
+function renderGlossary() {
+  const q = (document.getElementById('glossarySearch').value || '').toLowerCase();
+  const filtered = glossaryData.filter(g =>
+    g.cn.includes(q) || g.en.toLowerCase().includes(q) || g.def.includes(q)
+  );
+  document.getElementById('glossaryContent').innerHTML = filtered.map(g => `
+    <div class="content-card">
+      <h3><span class="tag tag-blue">${g.en}</span><span class="tag tag-green">${g.cn}</span></h3>
+      <p>${g.def}</p>
+    </div>`).join('');
+}
+
+const checklistData = [
+  { phase: '前期准备', items: ['确定IPO目标板块（主板/科创板/创业板/北交所）', '选聘中介机构（保荐+会所+律所）', '签订保荐承销协议', '制定项目时间表', '组建项目组并明确分工', '进行初步尽职调查', '确定改制方案（如需要）'] },
+  { phase: '改制辅导', items: ['完成股份公司设立（如需）', '进入辅导备案', '完成辅导验收', '梳理和规范历史沿革', '完善公司治理结构', '建立健全内控制度', '解决出资瑕疵/股权代持等历史问题'] },
+  { phase: '尽调核查', items: ['完成财务尽职调查', '完成法律尽职调查', '完成业务尽职调查', '收入真实性核查（客户走访+函证）', '成本完整性核查（供应商走访+函证）', '资金流水核查（双向核对）', '关联交易核查', '税务合规核查', '完成行业研究报告'] },
+  { phase: '申报准备', items: ['编制招股说明书', '编制发行保荐书/上市保荐书', '编制法律意见书', '取得审计报告（三年一期）', '取得内控鉴证报告', '完成底稿整理归档', '提交IPO申请', '缴纳上市初费'] },
+  { phase: '审核发行', items: ['第一轮问询回复', '后续问询回复（多轮）', '上市委审议会议准备', '提交注册申请', '取得注册批文', '路演推介', '询价定价', '网下/网上申购', '资金到账验资', '上市仪式'] }
+];
+
+function renderChecklist() {
+  const saved = JSON.parse(localStorage.getItem('ibank_cl') || '{}');
+  let html = '', total = 0, done = 0;
+  checklistData.forEach(p => {
+    const items = saved[p.phase] || {};
+    html += `<div class="content-card"><h3>${p.phase}</h3>`;
+    p.items.forEach((item, i) => {
+      const c = items[i] || false;
+      if(c) done++;
+      total++;
+      html += `<div class="checklist-item${c?' done':''}" onclick="toggleCL('${p.phase}',${i})">
+        <input type="checkbox"${c?' checked':''}><span class="label">${item}</span>
+      </div>`;
+    });
+    html += `<div style="font-size:0.72rem;color:var(--text3);margin-top:4px">${Object.values(items).filter(Boolean).length}/${p.items.length}</div>`;
+    html += '</div>';
+  });
+  document.getElementById('checklistContent').innerHTML = html;
+  document.getElementById('clFill').style.width = total ? (done/total*100)+'%' : '0%';
+}
+
+function toggleCL(phase, idx) {
+  const saved = JSON.parse(localStorage.getItem('ibank_cl') || '{}');
+  if(!saved[phase]) saved[phase] = {};
+  saved[phase][idx] = !saved[phase][idx];
+  localStorage.setItem('ibank_cl', JSON.stringify(saved));
+  renderChecklist();
+}
+
+function scrollToSection(id) { document.getElementById(id)?.scrollIntoView({behavior:'smooth'}); }
+function scrollToTop() { window.scrollTo({top:0,behavior:'smooth'}); }
+
+// ===== INIT =====
+renderProcess();
+renderDD();
+renderValuation();
+renderCheckNav();
+renderCheck();
+renderLaw();
+renderWP();
+renderFinance();
+renderGlossary();
+renderChecklist();
+</script>
+</body>
+</html>
